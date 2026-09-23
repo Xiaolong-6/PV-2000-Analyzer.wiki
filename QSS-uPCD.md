@@ -8,9 +8,9 @@ On the simple QSS-uPCD map path, lifetime is already stored in the measurement d
 
 For a single stored value,
 
-$$
+```math
 \tau_{\rm eff}=\tau_{\rm stored}.
-$$
+```
 
 For repeated stored values, the map result uses their arithmetic mean.
 
@@ -20,9 +20,9 @@ The exact SL/64 through SL/1024, 1/e and 1/e² transient-evaluation algorithms b
 
 A simple reference validity interval is
 
-$$
+```math
 0<\tau_{\rm eff}\le 10000\ \mu{\rm s}.
-$$
+```
 
 Values outside the accepted interval are treated as unavailable on that path.
 
@@ -30,19 +30,19 @@ Values outside the accepted interval are treated as unavailable on that path.
 
 For wafer thickness $W$ and effective lifetime $\tau_{\rm eff}$,
 
-$$
+```math
 S_{\rm max}
 =
 \frac{W}{2\tau_{\rm eff}}.
-$$
+```
 
 With $W$ in micrometres and $\tau$ in microseconds,
 
-$$
+```math
 S_{\rm max}[{\rm cm/s}]
 =
 50\frac{W_{\mu m}}{\tau_{\mu s}}.
-$$
+```
 
 This is a symmetric-surface upper-bound interpretation.
 
@@ -50,13 +50,13 @@ This is a symmetric-surface upper-bound interpretation.
 
 The current reference calculation uses
 
-$$
+```math
 \Delta n
 =
 2.38\times10^{12}
 \frac{I\,f_{\rm opt}\,\tau_{\mu s}}
 {W_{\mu m}},
-$$
+```
 
 where
 
@@ -67,15 +67,15 @@ where
 
 This has the steady-state structure
 
-$$
+```math
 \Delta n=G\tau.
-$$
+```
 
 ## 5. Implied Voc
 
 For p-type material with doping $N_A$, a physical carrier-product expression is
 
-$$
+```math
 V_{\rm oc,impl}
 =
 \frac{kT}{q}
@@ -83,18 +83,18 @@ V_{\rm oc,impl}
 1+
 \frac{\Delta n(N_A+\Delta n)}{n_i^2}
 \right].
-$$
+```
 
 The currently validated QSS map compatibility path evaluates the same expression **without** the additive 1:
 
-$$
+```math
 V_{\rm oc,compat}
 =
 \frac{kT}{q}
 \ln\left[
 \frac{\Delta n(N_A+\Delta n)}{n_i^2}
 \right].
-$$
+```
 
 This distinction, temperature and the $n_i(T)$ convention are part of the reference profile; the physical expression above must not be substituted for the vendor-regressed compatibility calculation.
 
@@ -104,29 +104,29 @@ An injection scan can estimate emitter $J_0$ from the high-injection falloff of 
 
 Accepted points are transformed as
 
-$$
+```math
 x=\Delta n,
 \qquad
 y=\frac{1}{\tau}.
-$$
+```
 
 A linear fit
 
-$$
+```math
 \frac{1}{\tau}
 =
 a+b\Delta n
-$$
+```
 
 gives slope $b$.
 
 The emitter saturation current density is then
 
-$$
+```math
 J_0
 =
 \frac{bqWn_i^2}{2}.
-$$
+```
 
 The intensity-scan reference path reports this result in mA/cm² after the corresponding scale conversion.
 

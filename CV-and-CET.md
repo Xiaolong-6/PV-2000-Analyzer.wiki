@@ -14,7 +14,7 @@ This acquisition history is scientifically useful even when no capacitance is ca
 
 A surface-potential barrier quantity can be expressed as
 
-$$
+```math
 B
 =
 F_{\rm sb}
@@ -23,7 +23,7 @@ F_{\rm sb}
 -
 \overline{V_{\rm CPD,light}}
 \right).
-$$
+```
 
 A target-range controller changes the sign of the next corona dose according to whether the measured barrier lies below or above the desired interval.
 
@@ -35,31 +35,31 @@ CET adds a contactless capacitance/EOT calculation to the same corona/Kelvin-pro
 
 For process index $i$,
 
-$$
+```math
 Q_c(i)
 =
 i\,\Delta Q_c,
-$$
+```
 
 where $\Delta Q_c$ is the configured corona-charge step.
 
 The illuminated CPD value is
 
-$$
+```math
 V_{\rm light}(i)
 =
 \overline{V_{\rm CPD,light}(i)}
 -
 V_{\rm offset}.
-$$
+```
 
 A linear fit is performed:
 
-$$
+```math
 V_{\rm light}
 =
 a+mQ_c.
-$$
+```
 
 The fit provides slope $m$ and coefficient of determination $R^2$.
 
@@ -67,19 +67,19 @@ The fit provides slope $m$ and coefficient of determination $R^2$.
 
 The reference arithmetic can be represented as
 
-$$
+```math
 C_d^{*}
 =
 \frac{q\,10^6}{m},
-$$
+```
 
 followed by the reported capacitance scaling
 
-$$
+```math
 C_d[{\rm nF/cm^2}]
 =
 1000\,C_d^{*}.
-$$
+```
 
 This is a compatibility relation tied to the historical charge-axis and unit conventions.
 
@@ -87,21 +87,21 @@ This is a compatibility relation tied to the historical charge-axis and unit con
 
 The EOT output is calculated from the fitted capacitance through
 
-$$
+```math
 {\rm EOT}[\AA]
 =
 \frac{34.5}{C_d^{*}}.
-$$
+```
 
 The constant combines the SiO₂ permittivity and the unit conventions used by the reference calculation.
 
 The general physical relation remains
 
-$$
+```math
 {\rm EOT}
 =
 \frac{\varepsilon_{\rm SiO_2}}{C_{\rm ox}}.
-$$
+```
 
 ## 6. Fit quality
 

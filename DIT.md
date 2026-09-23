@@ -21,7 +21,7 @@ Important quantities are:
 
 The reference relation is
 
-$$
+```math
 V_{\rm sb}
 =
 F_{\rm sb}
@@ -30,7 +30,7 @@ V_{\rm CPD,dark}
 -
 V_{\rm CPD,light}
 \right),
-$$
+```
 
 where $F_{\rm sb}$ is the Vsb correction factor.
 
@@ -40,17 +40,17 @@ The sign convention is tied to doping type and the chosen compatibility profile.
 
 Define
 
-$$
+```math
 \beta=\frac{q}{kT},
 \qquad
 \varepsilon_s=\varepsilon_0\varepsilon_r,
-$$
+```
 
 and let $N$ denote the majority-carrier doping density.
 
 For p-type material,
 
-$$
+```math
 F_p=
 e^{-\beta V_{\rm sb}}
 +\beta V_{\rm sb}
@@ -62,11 +62,11 @@ e^{\beta V_{\rm sb}}
 -\beta V_{\rm sb}
 -1
 \right).
-$$
+```
 
 For n-type material,
 
-$$
+```math
 F_n=
 e^{\beta V_{\rm sb}}
 -\beta V_{\rm sb}
@@ -78,15 +78,15 @@ e^{-\beta V_{\rm sb}}
 +\beta V_{\rm sb}
 -1
 \right).
-$$
+```
 
 The semiconductor space-charge magnitude is
 
-$$
+```math
 Q_{\rm sc}
 =
 \frac{\sqrt{2\varepsilon_s kTNF}}{q},
-$$
+```
 
 for positive $F$.
 
@@ -96,31 +96,31 @@ When $Q_{\rm sc}$ is expressed after division by $q$, the unit is elementary cha
 
 For adjacent measurement intervals,
 
-$$
+```math
 \frac{dQ_c}{dV_{\rm sb}}
 \approx
 \frac{Q_{c,i+1}-Q_{c,i}}
 {V_{{\rm sb},i+1}-V_{{\rm sb},i}},
-$$
+```
 
 and
 
-$$
+```math
 \frac{dQ_{\rm sc}}{dV_{\rm sb}}
 \approx
 \frac{Q_{{\rm sc},i+1}-Q_{{\rm sc},i}}
 {V_{{\rm sb},i+1}-V_{{\rm sb},i}}.
-$$
+```
 
 For the p-type reference path,
 
-$$
+```math
 D_{it}
 =
 \frac{dQ_c}{dV_{\rm sb}}
 -
 \frac{dQ_{\rm sc}}{dV_{\rm sb}}.
-$$
+```
 
 The n-type path uses the corresponding charge-sign convention.
 
@@ -142,11 +142,11 @@ The corresponding corona charge is $Q_{c,fb}$, with flat-band potential $V_{fb}$
 
 If $Q_{c,init}$ is the inferred initial-state charge,
 
-$$
+```math
 Q_{\rm total}
 =
 Q_{c,init}-Q_{c,fb}.
-$$
+```
 
 ## 7. Integrated interface charge $Q_{it}$
 
@@ -154,11 +154,11 @@ Two configured surface-band-bending barriers can be mapped through the semicondu
 
 If those two coordinates are $Q_{c,1}$ and $Q_{c,2}$,
 
-$$
+```math
 Q_{it}
 =
 \left|Q_{c,2}-Q_{c,1}\right|.
-$$
+```
 
 The result represents an integrated charge difference over the selected surface-potential interval.
 
@@ -168,21 +168,21 @@ A COCOS-II compatibility path can reconstruct the illuminated-equivalent branch 
 
 A useful relation is
 
-$$
+```math
 C_{\rm ox}
 =
 \frac{\varepsilon_{\rm ox}}{{\rm EOT}}.
-$$
+```
 
 The reconstructed light-side potential can then be written in the form
 
-$$
+```math
 V_{\rm light}
 =
 V_{fb}
 +
 \frac{(Q_c-Q_{c,fb})q}{C_{\rm ox}}.
-$$
+```
 
 Surface band bending and $Q_{\rm sc}$ are subsequently evaluated from this reconstructed branch.
 
