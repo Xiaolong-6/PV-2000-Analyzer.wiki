@@ -9,7 +9,7 @@ The Wiki is maintained as a living scientific reference. Each page presents the 
 - [Scientific Foundations](Scientific-Foundations)
 - [Measurement Families](Measurement-Families)
 - [Architecture and UI](Architecture-and-UI)
-- [Validation and Reference Profiles](Validation-and-Reference-Profiles)
+- [Validation and Evidence](Validation-and-Reference-Profiles)
 - [DIT](DIT)
 - [QSS-uPCD](QSS-uPCD)
 - [Dual QSS and Emitter J0](Dual-QSS-and-Emitter-J0)
@@ -30,7 +30,7 @@ Dedicated analyzers currently exist for:
 - `CETMeasurement`;
 - `LBICMeasurement`.
 
-This list means the XML type has a dedicated module. It does **not** mean every pattern, channel, calculation or vendor result within that type is validated. See [Measurement Families](Measurement-Families) and [Validation and Reference Profiles](Validation-and-Reference-Profiles) for the path-level boundary.
+This list means the XML type has a dedicated module. It does **not** mean every pattern, channel, calculation or vendor result within that type is validated. See [Measurement Families](Measurement-Families) and [Validation and Evidence](Validation-and-Reference-Profiles) for the user-facing evidence boundary.
 
 There is no dedicated `CVMeasurement` analyzer at present. CV acquisition semantics are documented because CET reuses that acquisition framework. Other recognized or future families remain Generic Inspector content until an isolated module and evidence-backed result path are implemented.
 
@@ -67,7 +67,7 @@ A scientific model describes the underlying semiconductor, optical or electrical
 
 A compatibility model describes a calculation used to reproduce a defined reference-output family.
 
-A quantity can have both descriptions. Validation applies to the stated input-to-output profile and is recorded separately from physical plausibility. Current paired examples include the `CET-9PT-SQUARE-001` contactless EOT/capacitance profile.
+A quantity can have both descriptions. Evidence applies to the stated input-to-output algorithm path and is recorded separately from physical plausibility. For example, the current CET evidence covers one nine-point SquareCell path; it does not automatically establish every CET geometry.
 
 ## Project links
 

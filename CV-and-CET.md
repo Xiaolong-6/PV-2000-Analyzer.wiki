@@ -166,7 +166,7 @@ CET exposes EOT, Cd and R² with the shared Valid-data filter. The selected quan
 
 ## 12. Validation status
 
-`CET-9PT-SQUARE-001` is validated against one matching 9-site PV-2000 XML/numeric-export pair for:
+One matching 9-site PV-2000 XML/numeric-export pair establishes the current `NinePointPattern + SquareCell` path for:
 
 - target-relative NinePointPattern coordinates on a SquareCell;
 - EOT;

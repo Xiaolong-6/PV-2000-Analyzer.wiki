@@ -22,15 +22,15 @@ V_{\rm CPD,light}=V_{\rm CPD,dark}-V_{\rm sb}.
 
 A missing offset remains missing; it is not silently replaced with zero on the validated result path.
 
-`ISC-MAP-001` validates one complete repeated-reading `MapPattern + SquareCell` profile point-by-point for coordinates, Vcpd Dark, Vcpd Light, Vsb and summary statistics. Numeric changes to pitch, target size, read count, offset or factor can remain in the same family when the semantic path is unchanged.
+One complete repeated-reading `MapPattern + SquareCell` XML/export pair establishes the current coordinates, Vcpd Dark, Vcpd Light, Vsb and summary statistics point-by-point. Numeric changes to pitch, target size, read count, offset or factor can remain within that evidence boundary when the semantic path is unchanged.
 
-A terminated RoundWafer acquisition can be displayed using the leading X-fast/ascending-Y schedule prefix. That incomplete ordering is explicitly partial/inferred and is not part of `ISC-MAP-001` parity.
+A terminated RoundWafer acquisition can be displayed using the leading X-fast/ascending-Y schedule prefix. That incomplete ordering is explicitly partial/inferred and is not part of the paired complete-map evidence.
 
 ## VCPD result path
 
 VCPD uses its own `Readings` schema. The current analyzer exposes direct Vcpd Dark values using the mean of the stored readings at each site.
 
-`VCPD-MAP-001` validates a complete `MapPattern + RoundWafer` path with one reading per site, exact coordinates, Vcpd Dark and summary statistics. The pair does not validate multiple readings per site, non-zero offset behavior or a different raw/result schema.
+A complete `MapPattern + RoundWafer` pair establishes the current one-reading-per-site coordinates, Vcpd Dark and summary statistics. It does not establish multiple readings per site, non-zero offset behavior or a different raw/result schema.
 
 ## Shared UI behavior
 

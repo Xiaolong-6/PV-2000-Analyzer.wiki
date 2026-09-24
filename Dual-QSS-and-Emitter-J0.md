@@ -16,13 +16,13 @@ The Dual QSS analyzer presents a single-point injection-intensity sweep. For eac
 
 The distinction between the raw transient lifetime, XML `Values`, and vendor result-table lifetime is intentional. They must not be silently treated as interchangeable.
 
-### `QSS-INJ-001`
+### Raw sweep evidence
 
-The raw-path profile is validated by 273 exact XML/CSV pairs covering 5,833 injection points. QSS intensity, laser-power vectors, stored raw lifetime and paired transient samples are compared without using the CSV at runtime.
+The raw sweep path is validated by 273 exact XML/CSV pairs covering 5,833 injection points. QSS intensity, laser-power vectors, stored raw lifetime and paired transient samples are compared without using the CSV at runtime.
 
-### `QSS-INJ-RESULT-001`
+### One-sun lifetime evidence
 
-A separate two-pair numeric profile validates only the vendor scalar `teff.d (1 Sun)`:
+A separate two-pair numeric comparison validates only the vendor scalar `teff.d (1 Sun)`:
 
 - when an acquired point is exactly 1000 mSun, the scalar uses the corresponding XML `Values` lifetime;
 - for the observed sweep ending below 1000 mSun, the scalar uses the final acquired XML `Values` lifetime.
@@ -42,9 +42,9 @@ The JZero analyzer pairs two QSS lifetime iterations by site index and exposes s
 
 Any one of these quantities can define the shared Valid-data filter. The filter produces one paired-site mask; the displayed quantity additionally applies its own availability mask. Summary, map, Distribution and exports use the same selection state without changing either lifetime iteration or the J0 calculation.
 
-## `JZERO-MAP-001`
+## Emitter J0 evidence boundary
 
-The current validated profile is a two-iteration `MapPattern + PseudoSquareCell` reference with 5,017 paired sites. It validates:
+The current evidence is a two-iteration `MapPattern + PseudoSquareCell` reference with 5,017 paired sites. It validates:
 
 - point pairing and pseudo-square coordinates;
 - both lifetime maps;
@@ -53,7 +53,7 @@ The current validated profile is a two-iteration `MapPattern + PseudoSquareCell`
 - all seven quantity summaries;
 - the separate JZero compatibility Implied-Voc path to below 0.07 mV maximum error.
 
-Calculation status and geometry status remain separate. A resolver-supported alternative such as `OnePointPattern + SquareCell` can be displayed with inferred geometry, but that does not expand `JZERO-MAP-001`. A different iteration count/order, raw schema or result set is a new calculation profile and needs a matching XML/export pair.
+Calculation status and geometry status remain separate. A resolver-supported alternative such as `OnePointPattern + SquareCell` can be displayed with inferred geometry, but that does not extend the paired pseudo-square evidence. A different iteration count/order, raw schema or result set needs a matching XML/export pair.
 
 ## Why the families stay separate
 

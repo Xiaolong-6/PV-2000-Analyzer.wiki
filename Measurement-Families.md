@@ -4,14 +4,14 @@ This index separates dedicated runtime analyzers from scientifically documented 
 
 | XML type / family | Dedicated analyzer | Main results | Evidence boundary |
 |---|---|---|---|
-| `DITMeasurement` / DIT | yes | Vcpd/Vsb curves, Dit, Minimum Dit, optional Midgap Dit, flatband, Qtot, Cox/EOT and Qsc | Standard COCOS behavior is profile-regressed; COCOS-II and some geometry/material paths remain inferred |
-| `QssUpcdMeasurement` / QSS-uPCD | yes | stored lifetime, Smax, compatibility Implied Voc, optional physical Si/Ge estimates and Analyzer SRV | `QSS-MAP-001` and `QSS-MAP-002` establish current map paths; HighDensity coordinates and Analyzer-only material/SRV paths are not vendor-result validation |
-| `DualQssMeasurement` / Dual QSS | yes | injection sweep, stored lifetime/transients and paired `teff.d (1 Sun)` scalar | `QSS-INJ-001` validates the raw path; `QSS-INJ-RESULT-001` validates only exact-1000/below-target endpoint cases; teff.SS, teff.SS Max, Implied Voc and J0 remain unsupported |
-| `JZeroMeasurement` / Emitter J0 | yes | two lifetime/Smax/Voc channels and Basore J0 | `JZERO-MAP-001` validates the two-iteration `MapPattern + PseudoSquareCell` path; other supported geometry displays can remain inferred |
-| `ISCMeasurement` / ISC | yes | Vcpd Dark, Vcpd Light and Vsb reconstructed from repeated readings | `ISC-MAP-001` validates the current complete `MapPattern + SquareCell` path; partial RoundWafer schedule is viewable but inferred |
-| `VcpdMeasurement` / VCPD | yes, shared with ISC | direct Vcpd Dark map from the `Readings` schema | `VCPD-MAP-001` validates the current one-reading/site RoundWafer path only |
-| `LBICMeasurement` / LBIC | yes | Current, Reflectivity and IQE with beam/wavelength switching; active raw channels remain inspectable | three profile families validate current-enabled single/multi-beam and reflectance-only paths; calculated diffusion length is unsupported |
-| `CETMeasurement` / CET | yes | EOT, Cd and R² from the corona/light-CPD sweep | `CET-9PT-SQUARE-001` validates NinePointPattern + SquareCell; other observed geometries are runtime-supported/inferred where parsable |
+| `DITMeasurement` / DIT | yes | Vcpd/Vsb curves, Dit, Minimum Dit, optional Midgap Dit, flatband, Qtot, Cox/EOT and Qsc | Standard COCOS behavior has paired regression evidence; COCOS-II and some geometry/material paths remain inferred |
+| `QssUpcdMeasurement` / QSS-uPCD | yes | stored lifetime, Smax, compatibility Implied Voc, optional physical Si/Ge estimates and Analyzer SRV | paired output establishes the current RoundWafer and rectangular-raster paths; HighDensity coordinates and Analyzer-only material/SRV paths are not vendor-result validation |
+| `DualQssMeasurement` / Dual QSS | yes | injection sweep, stored lifetime/transients and paired `teff.d (1 Sun)` scalar | the raw sweep path is extensively paired; the scalar is established only for observed exact-1000/below-target endpoint cases; teff.SS, teff.SS Max, Implied Voc and J0 remain unsupported |
+| `JZeroMeasurement` / Emitter J0 | yes | two lifetime/Smax/Voc channels and Basore J0 | paired output establishes the two-iteration `MapPattern + PseudoSquareCell` path; other supported geometry displays can remain inferred |
+| `ISCMeasurement` / ISC | yes | Vcpd Dark, Vcpd Light and Vsb reconstructed from repeated readings | paired output establishes the current complete `MapPattern + SquareCell` path; partial RoundWafer schedule is viewable but inferred |
+| `VcpdMeasurement` / VCPD | yes, shared with ISC | direct Vcpd Dark map from the `Readings` schema | paired output establishes the current one-reading/site RoundWafer path only |
+| `LBICMeasurement` / LBIC | yes | Current, Reflectivity and IQE with beam/wavelength switching; active raw channels remain inspectable | paired evidence covers current-enabled single/multi-beam and reflectance-only paths; calculated diffusion length is unsupported |
+| `CETMeasurement` / CET | yes | EOT, Cd and R² from the corona/light-CPD sweep | paired output establishes the NinePointPattern + SquareCell path; other observed geometries are runtime-supported/inferred where parsable |
 | CV acquisition family | no dedicated `CVMeasurement` analyzer | corona/Kelvin-probe acquisition and feedback state | semantics documented because CET reuses the framework; no standalone scientific analyzer is claimed |
 | any other `xsi:type` | Generic XML Inspector | XML structure and stored values only | no family-specific scientific calculation or support claim |
 

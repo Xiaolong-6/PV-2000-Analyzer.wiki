@@ -5,7 +5,7 @@
 - [Scientific Foundations](Scientific-Foundations)
 - [Measurement Families](Measurement-Families)
 - [Architecture and UI](Architecture-and-UI)
-- [Validation and Reference Profiles](Validation-and-Reference-Profiles)
+- [Validation and Evidence](Validation-and-Reference-Profiles)
 - [Contributing and Licensing](Contributing-and-Licensing)
 
 ### Measurement science

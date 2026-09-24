@@ -18,17 +18,17 @@ Raw Direct/Scattered channels and inferred EQE can be exposed as Advanced inform
 
 When `MeasureCurrent=false` and Current is only an inactive zero placeholder, the analyzer suppresses Current, makes Reflectivity primary and does not synthesize EQE or IQE.
 
-## Validated profiles
+## Evidence-backed result paths
 
-### `LBIC-SINGLE-001`
+### Current-enabled single beam
 
 Current-enabled, one-iteration, single-beam `SquareRegionPattern` with µA Current plus Direct/Scattered reflection. Complete raster coordinates and Current/Reflectivity/IQE are pointwise validated.
 
-### `LBIC-MULTI-002`
+### Current-enabled multiple beams
 
 Current-enabled, one-iteration, independent multi-beam `MapPattern + PseudoSquareCell`. The current reference validates exact pseudo-square coordinates and independent Current/Reflectivity/IQE switching across four beam keys.
 
-### `LBIC-REFLECTANCE-003`
+### Reflectance only
 
 One-iteration, single-beam, reflectance-only `SquareRegionPattern` with `MeasureCurrent=false`. Reflectivity summaries are reproduced to the available XPS display precision. Zero Current placeholders stay inactive and EQE/IQE are not invented.
 
