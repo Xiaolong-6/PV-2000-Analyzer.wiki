@@ -1,12 +1,12 @@
-# Validation and Evidence
+# Validation and Reference Profiles
 
-This page explains how to read evidence statements in the Wiki. Its purpose is to make the limits of each user-visible algorithm clear, not to reproduce the project's internal validation registry.
+PV-2000 Analyzer records scientific models and compatibility evidence separately.
 
-## 1. What a paired comparison can establish
+## 1. Reference instance
 
-The strongest evidence used by the project is a real measurement XML together with its matching numeric PV-2000 output from the same measurement/result context.
+A reference instance is one concrete measurement file together with its matching PV-2000 output.
 
-Such a comparison can establish:
+A pair can establish:
 
 - point count;
 - coordinate order;
@@ -16,15 +16,13 @@ Such a comparison can establish:
 - blanking and undefined behavior;
 - summary statistics.
 
-It establishes observed behavior for that input-to-output path. It does not reveal or prove every possible internal implementation detail of PV-2000.
+## 2. Reference profile family
 
-## 2. Evidence follows the algorithm path
-
-Evidence belongs to a semantic input-to-output path, not merely to a measurement-family name.
+A profile family is a semantic input-to-output path established by one or more reference instances.
 
 Numeric changes can remain inside one family when the calculation path is unchanged. Examples include raster size, pitch, origin, wavelength, laser power and ordinary scalar settings.
 
-A categorical change requires new evidence, such as:
+A categorical change can require a new profile, such as:
 
 - a different XML schema/path;
 - a different algorithm mode;
@@ -39,7 +37,7 @@ A categorical change requires new evidence, such as:
 
 ### Validated
 
-The implemented calculation has been numerically compared with matching PV-2000 output for the stated input-to-output path.
+The implemented calculation has been numerically compared with matching PV-2000 output for the stated profile.
 
 ### Reproduced at shown precision
 
@@ -53,17 +51,17 @@ The scientific or compatibility model is documented, while a matching output pai
 
 The project does not currently provide the corresponding result.
 
-## 4. One family can contain different evidence levels
+## 4. Validation belongs to a path
 
 A single measurement family can contain multiple paths with different validation status.
 
 For example, coordinate reconstruction may be validated while an optional derived quantity remains inferred.
 
-Family pages therefore state the evidence boundary beside the relevant quantity or algorithm. A page may truthfully describe one result as validated, an optional result as Analyzer-only, and another vendor result as unsupported.
+Family pages therefore state validation at the quantity/path level.
 
 ## 5. Physical knowledge and compatibility evidence
 
-A physically correct equation can differ numerically from historical compatibility behavior because of:
+A physically correct equation can differ numerically from a historical software profile because of:
 
 - constants;
 - temperature convention;
@@ -76,31 +74,35 @@ A physically correct equation can differ numerically from historical compatibili
 
 The project records both the scientific relation and the compatibility status.
 
-## 6. How this appears on measurement pages
+## 6. Current profile examples
 
-The Wiki keeps the information a user needs to judge a result:
+The current implemented analyzers include several explicitly named profile families, for example:
 
-- the physical or compatibility equation;
-- input quantities, constants and units;
-- interpolation, clipping and blanking rules;
-- geometry and coordinate assumptions;
-- whether the result is stored, corrected, derived or Analyzer-only;
-- the conditions under which matching output has been demonstrated;
-- known unsupported or unresolved branches.
+- `QSS-INJ-RESULT-001` — narrow Dual-QSS teff.d (1 Sun) result path;
+- the JZero calculation/geometry profiles for the paired two-intensity pseudo-square reference;
+- separate ISC and VCPD paired map profiles;
+- `CET-9PT-SQUARE-001` — CET NinePointPattern + SquareCell;
+- `LBIC-SINGLE-001` — current-enabled single-beam LBIC;
+- `LBIC-MULTI-002` — current-enabled multi-beam pseudo-square LBIC;
+- `LBIC-REFLECTANCE-003` — reflectance-only LBIC.
 
-For example, the CET page explains that paired evidence covers the nine-point SquareCell coordinate and EOT/Cd/R² path, while other observed geometries remain inferred. The Dual QSS page explains exactly when the displayed one-sun lifetime scalar is supported and why steady-state lifetime, Voc and J0 are not synthesized. The LBIC page explains why reflectance-only files do not acquire invented current-derived results.
+This list is illustrative, not the authoritative profile registry. Exact IDs, matching conditions, tolerances and evidence remain in the repository validation documents.
 
-## 7. Evidence gate for new results
+## 7. Example: CET fixed-point profile
 
-A new scientific analyzer, derived result, or calculation path requires at least one real PV-2000 XML plus its matching numeric PV-2000 CSV export. XML-only material can justify parsing, raw inspection or a documented future algorithm boundary, but it does not justify claiming a vendor-result calculation.
+`CET-9PT-SQUARE-001` is a useful example of path-scoped validation. One paired `NinePointPattern + SquareCell` reference validates target-relative fixed-point geometry together with EOT, Cd, R² and the legacy undefined-fit behavior. Other CET geometries can still be importable while remaining inferred until paired output extends the evidence envelope.
 
-Reverse-engineered calculations remain **inferred** until pointwise comparison with matching output supports a stronger label. Geometry, availability/blanking and each derived quantity can carry separate status.
+## 8. Public and private reference data
 
-## 8. Detailed project records
+The browser application remains XML-only at runtime.
 
-Exact internal profile IDs, reference-instance counts, numerical tolerances and validator details live in:
+Reference CSVs, reports and screenshots are development evidence. Public contribution cases can be tracked when publication rights are clear. Confidential or uncleared material remains outside public tracked content.
 
-- [docs/REFERENCE_PROFILES.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/REFERENCE_PROFILES.md)
-- [docs/VALIDATION.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/VALIDATION.md)
+## 9. Authoritative project records
 
-Those files are the maintainer-facing traceability record. The Wiki remains the user-facing explanation of the physics, algorithms, assumptions and evidence boundaries.
+Exact profile IDs and validation claims live in:
+
+- docs/REFERENCE_PROFILES.md
+- docs/VALIDATION.md
+
+The Wiki explains the methodology and scientific context in a form intended for continuous reading.

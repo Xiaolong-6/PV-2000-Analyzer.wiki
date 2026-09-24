@@ -2,6 +2,19 @@
 
 Interface-state-density analysis combines corona charge, Kelvin-probe surface potential and semiconductor space-charge physics.
 
+## In the analyzer
+
+The `DITMeasurement` analyzer provides site-level DIT/COCOS analysis with:
+
+- Vcpd–Qc, Vsb–Qc and Dit–Vsb inspection;
+- discrete **Minimum Dit (PV2000-style)**;
+- optional **Midgap Dit (PCHIP)**;
+- Qsc, Qtot, Cox/EOT and flat-band-related results;
+- target-aware site/measurement-position context;
+- a shared Valid-data filter for population statistics and map display.
+
+The Valid-data filter is downstream of the scientific calculation. Filtering can change which sites contribute to summary/map population views, but it does not recalculate Minimum Dit, Midgap Dit, Qsc, Qtot or the selected-site curves.
+
 ## 1. Physical picture
 
 A controlled corona charge changes the electrostatic boundary condition at the semiconductor surface. Dark and illuminated Kelvin-probe measurements provide the corresponding surface-potential response.
@@ -215,18 +228,8 @@ Semiconductor material enters through at least:
 
 The analyzer currently supports silicon and a legacy-compatible germanium model. Validation remains material/profile specific.
 
-## 12. Current analyzer behavior
-
-The DIT analyzer keeps XML measurement metadata, analysis controls and result summaries in the sidebar while Vcpd-Qc, Vsb-Qc and log Dit-Vsb curves remain in the analysis workspace. OnePoint data uses a measurement-position view; supported multi-site patterns use target-aware spatial context.
-
-The shared Valid-data filter can use Qtot, Minimum Dit, Midgap Dit, EOT, Cox, Qsc, Initial Qc or Max |Vsb|. It narrows summary statistics, map coloring and map export only. It never changes the current-site curves, the discrete Minimum Dit calculation or optional Midgap interpolation.
-
-Material is an Analyzer model choice with Silicon as the default and a legacy-compatible Germanium option. It is not a PV-2000 recipe selector and must not be presented as a vendor Ge mode. Follow XML setting routes `UseCocosII=false` to Standard COCOS and `UseCocosII=true` to the currently inferred PV2000 COCOS-II path; invalid COCOS-II settings are surfaced rather than silently replaced.
-
-Minimum Dit remains the accepted discrete minimum. Optional Midgap Dit is interpolation-only, defaults to a 10 mV median-binned PCHIP method, and is unavailable outside measured/retained fit coverage. Its interpolation and outlier controls do not alter Minimum Dit.
-
-## 13. Validation status
+## 12. Validation status
 
 Current project evidence contains validated Standard-COCOS-related reference behavior and profile-specific DIT regressions. COCOS-II and material extensions retain their documented profile status until matching output establishes parity.
 
-Exact validation envelopes are maintained in [docs/REFERENCE_PROFILES.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/REFERENCE_PROFILES.md) and [docs/VALIDATION.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/VALIDATION.md).
+Exact validation envelopes are maintained in docs/REFERENCE_PROFILES.md.

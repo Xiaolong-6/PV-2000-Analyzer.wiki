@@ -1,51 +1,118 @@
 # LBIC
 
-`LBICMeasurement` is a spatial raster analyzer with dynamic beam/wavelength channels. It honors XML measurement flags instead of assuming that every `BeamData` attribute is an active measured quantity.
+LBIC (`LBICMeasurement`) is a spatial optical/electrical raster measurement. The analyzer models each result as **position × iteration × beam/wavelength × channel** and keeps measured channels separate from derived optical quantities.
 
-## Channels and provenance
+## Active measurement channels
 
-The analyzer preserves beam keys and maps them to laser/FluxCache context. Active raw XML channels remain distinguishable from calculated candidates and from vendor results.
+Known XML channels include:
 
-For current-enabled validated families, the primary results are Current, Reflectivity and IQE. Reflectivity uses:
+- Current;
+- DirectReflection;
+- ScatteredReflection.
+
+The XML measurement flags determine whether a channel is actually active. A stored numeric placeholder from a disabled channel is not automatically treated as measured data.
+
+This matters for reflectance-only measurements: current can be stored as zero even when `MeasureCurrent=false`. The analyzer suppresses that placeholder instead of presenting a false zero-current result.
+
+## Reflectivity
+
+For the validated Direct + Scattered path,
 
 ```math
-R_{\rm raw}=R_{\rm direct}+R_{\rm scattered},
+R_{raw}[\%]
+=
+R_{direct}[\%]+R_{scattered}[\%].
 ```
 
-with displayed Reflectivity clamped to 0–100%. The unclamped raw optical sum is retained for the IQE denominator. If the raw sum is at least 100%, IQE is unavailable rather than forced to a number.
+Displayed Reflectivity is clipped to the physical display interval:
 
-Raw Direct/Scattered channels and inferred EQE can be exposed as Advanced information without being relabelled as vendor-validated primary output.
+```math
+R_{display}=\operatorname{clamp}(R_{raw},0,100).
+```
 
-When `MeasureCurrent=false` and Current is only an inactive zero placeholder, the analyzer suppresses Current, makes Reflectivity primary and does not synthesize EQE or IQE.
+The raw optical sum is retained separately where it is needed for compatibility calculations.
 
-## Evidence-backed result paths
+## EQE
 
-### Current-enabled single beam
+When current measurement is active and photon flux is available, an external quantum efficiency intermediate can be written as
 
-Current-enabled, one-iteration, single-beam `SquareRegionPattern` with µA Current plus Direct/Scattered reflection. Complete raster coordinates and Current/Reflectivity/IQE are pointwise validated.
+```math
+\mathrm{EQE}[\%]
+=
+\frac{I/q}{\Phi}\times100,
+```
 
-### Current-enabled multiple beams
+where `I` is photocurrent and `Phi` is photon flux.
 
-Current-enabled, one-iteration, independent multi-beam `MapPattern + PseudoSquareCell`. The current reference validates exact pseudo-square coordinates and independent Current/Reflectivity/IQE switching across four beam keys.
+For the current compatibility profiles, the exact unit scaling and historical charge constant are profile-defined. The vendor reference export does not expose EQE as a standalone result column, so the analyzer keeps it as an Advanced/intermediate quantity rather than promoting it to a validated primary vendor output.
 
-### Reflectance only
+No EQE is synthesized when current measurement is disabled.
 
-One-iteration, single-beam, reflectance-only `SquareRegionPattern` with `MeasureCurrent=false`. Reflectivity summaries are reproduced to the available XPS display precision. Zero Current placeholders stay inactive and EQE/IQE are not invented.
+## IQE
 
-Ordinary numeric changes in wavelength, power, finite FluxCache, complete raster size, pitch or independent beam count do not automatically create a new profile when the same semantic path applies.
+For the current validated path,
 
-## UI and filtering
+```math
+\mathrm{IQE}[\%]
+=
+\frac{\mathrm{EQE}[\%]}
+{1-R_{raw}/100}.
+```
 
-The selected iteration/beam and filter quantity define one shared site mask. Results summary, raster map, Distribution and X/Y line profiles use that mask plus the displayed quantity's availability. Raw values and the filter/display flags remain available in exports.
+The compatibility calculation uses the **unclipped raw optical sum** in this denominator even though displayed Reflectivity is clipped to 0–100%.
 
-The wide layout places Map and Distribution above the two X/Y profiles. Selected pixel and collapsed Channel provenance live in the sidebar. Maps and profiles share wheel zoom, axis-specific zoom, double-click Auto and compact Axes controls; Distribution also exposes Swap axes and Bins.
+Vendor-unavailable/non-computable IQE remains unavailable rather than being replaced with a numerical zero.
 
-## Unsupported and inferred paths
+No IQE is synthesized for the reflectance-only profile because current is not measured.
 
-Calculated diffusion length is unsupported. A plausible literature formula is not enough: the project requires a real multi-wavelength XML plus matching vendor diffusion-length output and pointwise regression.
+## Single-beam and multi-beam measurements
 
-Other new-profile cases include multi-iteration semantics, another coordinate encoding, a different active measurement-flag or raw-channel combination, an unknown Current unit, coupled cross-beam calculations, raw Total R/EQE/IQE taking over the path, different blanking behavior, or incomplete-acquisition ordering not confirmed by vendor coordinates.
+The analyzer supports dynamic beam/wavelength selection.
 
-One partial SquareRegion acquisition is displayed using a leading schedule prefix, but remains `partial acquisition · inferred`.
+The current validated geometry/result families include:
 
-See [ALGORITHMS_LBIC.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/ALGORITHMS_LBIC.md), [REFERENCE_PROFILES.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/REFERENCE_PROFILES.md) and [VALIDATION.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/VALIDATION.md).
+- current-enabled single-beam `SquareRegionPattern`;
+- current-enabled multi-beam `MapPattern + PseudoSquareCell`;
+- reflectance-only `SquareRegionPattern`.
+
+Wavelength, power and ordinary numeric raster-size changes do not by themselves define a new scientific profile when the semantic channel/result path is unchanged.
+
+## Maps and line profiles
+
+The raster map uses reconstructed physical coordinates.
+
+For rectangular `SquareRegionPattern` scans, the structured Region and Dimension fields define the grid. For the validated pseudo-square map, the scheduled lattice is clipped by both the target rectangle and circular diameter after edge exclusion.
+
+X and Y profiles are extracted from the selected physical coordinate rather than assuming that every LBIC map is a dense rectangular array.
+
+Interrupted/incomplete rasters can display a leading acquisition prefix where the schedule is known; that incomplete-coordinate path remains **inferred** until matching vendor evidence validates it.
+
+## Valid-data filter
+
+The filter is scoped to the current iteration and beam/wavelength.
+
+One selected filter quantity defines the active site population used by:
+
+- summary statistics;
+- raster map;
+- distribution;
+- X profile;
+- Y profile.
+
+Changing only the displayed quantity does not silently change the filter metric. Raw data remain preserved.
+
+## Calculated diffusion length
+
+Some vendor LBIC outputs can contain diffusion length, but the current XML reference path does not expose a raw DL channel and the vendor calculation has not been established from matching XML→numeric output.
+
+Calculated diffusion length is therefore **unsupported** in the analyzer.
+
+## Validation status
+
+The current validated families are:
+
+- `LBIC-SINGLE-001`;
+- `LBIC-MULTI-002`;
+- `LBIC-REFLECTANCE-003`.
+
+Their exact geometry/channel/profile boundaries and numerical tolerances are recorded in the repository validation documentation.

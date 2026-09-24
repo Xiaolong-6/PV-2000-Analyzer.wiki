@@ -1,5 +1,7 @@
 # CV and CET
 
+> **Analyzer support:** `CETMeasurement` has a dedicated CET / EOT analyzer. The base CV family is documented here for acquisition/scientific context, but there is currently **no dedicated `CVMeasurement` analyzer**. A CV-shaped XML may still be inspectable through the Generic XML Inspector.
+
 The CV/CET family uses corona charge and Kelvin-probe measurements to control a surface-potential sweep and, in the CET path, estimate an effective capacitance and equivalent oxide thickness.
 
 ## 1. CV acquisition concept
@@ -158,15 +160,9 @@ Historical template generations can use different:
 
 These settings change the acquisition trajectory. Scientific pages should state the active profile when a template-specific value matters.
 
-## 11. Current analyzer behavior
+## 11. Validation status
 
-`CETMeasurement` has a dedicated analyzer; the base CV acquisition family does not currently have a standalone `CVMeasurement` analyzer.
-
-CET exposes EOT, Cd and R² with the shared Valid-data filter. The selected quantity/range drives one site mask for Results summary, the geometry-aware map, Distribution and exports, while the current site's Vcpd-light/Qc fit remains inspectable. Distribution provides Axes, Swap axes and Bins, and the map keeps nominal geometry separate from the EdgeExclusion-adjusted scheduled region.
-
-## 12. Validation status
-
-One matching 9-site PV-2000 XML/numeric-export pair establishes the current `NinePointPattern + SquareCell` path for:
+`CET-9PT-SQUARE-001` is validated against one matching 9-site PV-2000 XML/numeric-export pair for:
 
 - target-relative NinePointPattern coordinates on a SquareCell;
 - EOT;

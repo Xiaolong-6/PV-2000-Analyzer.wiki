@@ -2,6 +2,19 @@
 
 QSS-uPCD combines an effective-lifetime measurement with illumination, wafer thickness and doping information to derive recombination-related quantities.
 
+## In the analyzer
+
+The `QssUpcdMeasurement` analyzer provides:
+
+- effective-lifetime maps and acquisition/profile views;
+- Smax and profile-specific PV-2000-compatible implied Voc;
+- optional Analyzer-side physical Si/Ge implied-Voc estimates;
+- optional Analyzer SRV post-processing, disabled by default;
+- map, Distribution, filtering and CSV export;
+- explicit handling of non-positive raw lifetime sentinels versus scientifically available values.
+
+The **Valid-data filter** is user analysis state applied after intrinsic lifetime support. It affects summaries and population plots without changing the stored XML lifetime or making an intrinsically unavailable site valid.
+
 ## 1. Lifetime provenance
 
 On the simple QSS-uPCD map path, lifetime is already stored in the measurement data.
@@ -170,7 +183,7 @@ Point selection matters. The fit is performed on a defined post-maximum-lifetime
 
 ## 8. Dual-QSS relationship
 
-Dual QSS can add steady-state correction and optional J0 methods to an injection scan. The viewer validates the stored raw injection/transient path and has narrow paired evidence in which vendor `teff.d (1 Sun)` is reproduced exactly from XML `Values` for the observed exact-1000 and below-target endpoint cases. The corrected teff.SS / teff.SS Max, implied Voc and J0 transformations remain outside runtime until pointwise parity is established.
+Dual QSS can add steady-state correction and optional J0 methods to an injection scan. The viewer validates the stored raw injection/transient path and now has a narrow paired numeric result profile (`QSS-INJ-RESULT-001`) in which vendor `teff.d (1 Sun)` is reproduced exactly from XML `Values` for the observed exact-1000 and below-target endpoint cases. The corrected teff.SS / teff.SS Max, implied Voc and J0 transformations remain outside runtime until pointwise parity is established.
 
 Its scientific elements include:
 
@@ -209,20 +222,8 @@ The three primary vendor-comparison simple-map quantities answer different quest
 
 They share the same lifetime input while depending on different physical assumptions. Optional Analyzer SRV is a separate post-processing estimate and does not replace Smax.
 
-## 11. Current analyzer behavior
-
-Raw lifetime is preserved even when the XML uses a non-positive numeric sentinel such as `-1 µs`. In the default scientific mode, non-positive lifetime is unavailable before the user range filter is applied. A separate Raw / PV-2000 style mode exposes the stored numeric behavior for traceability. Sentinel sites do not set scientific map/histogram ranges or become smoothing support.
-
-The shared Valid-data filter drives Results summary, wafer-map coloring, Distribution counts and exports without rewriting lifetime, Smax, compatibility Implied Voc or optional SRV. The active quantity also applies its own availability mask.
-
-Maps distinguish the nominal target border, EdgeExclusion-adjusted scheduled border and acquired sites. Smooth mode is clipped to the supported scheduled region; Points mode shows the actual sites. Distribution defaults to Count on X and exposes Axes, Swap axes and Bins. The Current dataset audit stays in the sidebar.
-
-The XML does not provide a trustworthy material identifier. The default Implied-Voc path is the documented PV-2000 compatibility model. Physical Si/Ge estimates require explicit user selection and remain Analyzer-side estimates. Optional SRV is disabled by default and remains separate from vendor-compatible Smax.
-
-## 12. Validation status
+## 11. Validation status
 
 Current QSS map profiles have paired-output validation for lifetime, geometry, Smax and profile-specific implied-Voc behavior.
 
 Controller-side transient-evaluation formulas are outside the viewer's current scientific reconstruction boundary.
-
-Dual QSS result-table boundaries are described separately on [Dual QSS and Emitter J0](Dual-QSS-and-Emitter-J0).

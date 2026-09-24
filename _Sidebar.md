@@ -1,30 +1,26 @@
 ### PV-2000 Analyzer
 
 - [Home](Home)
-- [Using the Analyzer](Architecture-and-UI#using-the-analyzer)
-- [Scientific Foundations](Scientific-Foundations)
+- [Getting Started](Getting-Started)
+- [Using the Analyzer](Using-the-Analyzer)
 - [Measurement Families](Measurement-Families)
-- [Architecture and UI](Architecture-and-UI)
-- [Validation and Evidence](Validation-and-Reference-Profiles)
-- [Contributing and Licensing](Contributing-and-Licensing)
 
-### Measurement science
+### Supported analyzers
 
-- [DIT](DIT)
-- [QSS-uPCD](QSS-uPCD)
-- [Dual QSS and Emitter J0](Dual-QSS-and-Emitter-J0)
-- [ISC and VCPD](ISC-and-VCPD)
+- [DIT / COCOS](DIT)
+- [QSS-µPCD](QSS-uPCD)
+- [Dual QSS](Dual-QSS)
+- [Emitter J0](Emitter-J0)
+- [ISC / VCPD](ISC-and-VCPD)
+- [CET / EOT](CV-and-CET)
 - [LBIC](LBIC)
-- [CV and CET](CV-and-CET)
 
-### Not yet dedicated analyzers
+### Science and validation
 
-- SPV / Diffusion Length
-- Voc / Voc Mapping
-- Frequency Scan
-- Leakage
-- Fe / LID
-- Surface Passivation
-- Junction Lifetime
-- Sheet Resistance / Eddy
-- Geometry and Coordinate Reconstruction
+- [Scientific Foundations](Scientific-Foundations)
+- [Validation and Reference Profiles](Validation-and-Reference-Profiles)
+
+### Project
+
+- [Open analyzer](https://xiaolong-6.github.io/PV-2000-Analyzer/)
+- [Source repository](https://github.com/Xiaolong-6/PV-2000-Analyzer)

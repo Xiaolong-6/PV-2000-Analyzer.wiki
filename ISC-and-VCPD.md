@@ -1,52 +1,78 @@
 # ISC and VCPD
 
-`ISCMeasurement` and `VcpdMeasurement` share Kelvin-probe infrastructure and UI, but they remain separate XML/result profiles.
+ISC and VCPD share Kelvin-probe measurement concepts and runtime infrastructure, but they are separate XML/result profiles.
 
-## ISC result path
+- `ISCMeasurement` reports dark/light contact potential difference and surface band bending.
+- `VcpdMeasurement` reports a direct contact-potential-difference result on its current validated path.
 
-For site-level raw dark and illuminated reading means $D$ and $L$, XML offset $O$, and correction factor $F$:
+## ISC repeated readings
+
+For one ISC site, let:
+
+- `D` be the mean dark Kelvin-probe reading;
+- `L` be the mean illuminated reading;
+- `O` be the stored Vcpd offset;
+- `F` be the stored Vsb correction factor.
+
+The validated ISC result path is:
 
 ```math
-V_{\rm CPD,dark}=D-O,
+V_{\mathrm{CPD,dark}} = D-O,
 ```
 
 ```math
-V_{\rm sb}=F(D-L),
+V_{\mathrm{SB}} = F(D-L),
 ```
 
 and
 
 ```math
-V_{\rm CPD,light}=V_{\rm CPD,dark}-V_{\rm sb}.
+V_{\mathrm{CPD,light}}
+=
+V_{\mathrm{CPD,dark}}-V_{\mathrm{SB}}.
 ```
 
-A missing offset remains missing; it is not silently replaced with zero on the validated result path.
+The final light result therefore is not generally identical to `L-O` when the correction factor differs from one.
 
-One complete repeated-reading `MapPattern + SquareCell` XML/export pair establishes the current coordinates, Vcpd Dark, Vcpd Light, Vsb and summary statistics point-by-point. Numeric changes to pitch, target size, read count, offset or factor can remain within that evidence boundary when the semantic path is unchanged.
+## VCPD
 
-A terminated RoundWafer acquisition can be displayed using the leading X-fast/ascending-Y schedule prefix. That incomplete ordering is explicitly partial/inferred and is not part of the paired complete-map evidence.
+On the current paired VCPD profile, each site stores a dark Kelvin-probe reading and the reported Vcpd Dark result follows that stored reading path.
 
-## VCPD result path
+VCPD does not synthesize ISC-only Vcpd Light or VSB.
 
-VCPD uses its own `Readings` schema. The current analyzer exposes direct Vcpd Dark values using the mean of the stored readings at each site.
+Alternate behavior such as non-zero offset handling, illumination or different repeated-reading structure remains a new profile until paired vendor output establishes it.
 
-A complete `MapPattern + RoundWafer` pair establishes the current one-reading-per-site coordinates, Vcpd Dark and summary statistics. It does not establish multiple readings per site, non-zero offset behavior or a different raw/result schema.
+## Maps and geometry
 
-## Shared UI behavior
+Current validated map profiles are separate:
 
-The shared analyzer provides:
+- ISC: `MapPattern + SquareCell`;
+- VCPD: `MapPattern + RoundWafer`.
 
-- metric selection appropriate to the XML type;
-- site-level Valid-data filtering;
-- geometry-aware map with nominal border and dashed EdgeExclusion boundary;
-- Distribution with Axes, Swap axes and Bins;
-- selected-site raw reading inspection;
-- result and histogram CSV exports.
+The analyzer reconstructs the scheduled coordinates from target dimensions, edge exclusion and pitch rather than guessing positions from filenames or result names.
 
-One filter quantity defines the active site population across summaries, maps, distributions and exports. Raw readings remain preserved even when a site is filtered out.
+Explicitly terminated acquisitions can display an acquired leading schedule prefix when the canonical acquisition order is known. Such incomplete geometry is labelled **inferred** unless matching vendor coordinates validate it.
 
-## New-profile boundary
+## Valid-data filter
 
-A different pattern/coordinate encoding, target schedule, raw iteration schema, correction semantics, unit convention, validity behavior or vendor result set is a new profile. Sharing a Kelvin-probe concept or similar plotted output is not enough to extend validation.
+ISC can filter by:
 
-See [ALGORITHMS_ISC.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/ALGORITHMS_ISC.md), [ALGORITHMS_VCPD.md](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/ALGORITHMS_VCPD.md) and the central [reference-profile registry](https://github.com/Xiaolong-6/PV-2000-Analyzer/blob/main/docs/REFERENCE_PROFILES.md).
+- Vcpd Dark;
+- Vcpd Light;
+- VSB.
+
+VCPD filters by Vcpd Dark on its current result path.
+
+The selected range creates one active site population used consistently by summary statistics, map, distribution and export. Raw repeated readings are preserved and filtering does not modify reconstructed result values.
+
+## Selected-site inspection
+
+ISC can show the repeated dark/light readings stored for the selected site. This keeps the measured raw readings visible alongside the corrected result quantities.
+
+VCPD uses its own stored-reading structure and result boundary.
+
+## Validation status
+
+The current ISC and VCPD reference profiles are independently validated against matching XML/CSV pairs for their documented result and coordinate paths.
+
+A successful import of another Kelvin-probe-shaped XML does not automatically place it inside either validated profile.

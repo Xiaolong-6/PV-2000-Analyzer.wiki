@@ -1,96 +1,65 @@
 # Measurement Families
 
-This index separates dedicated runtime analyzers from scientifically documented or planned families. XML type is detected from `Measurement/@xsi:type`; filenames are never used for dispatch.
+This page separates **dedicated runtime analyzers** from measurement families that are known/documented but do not yet have a scientific analyzer.
 
-| XML type / family | Dedicated analyzer | Main results | Evidence boundary |
+## Dedicated analyzers
+
+| Family | XML type | Main result provenance | Current status |
 |---|---|---|---|
-| `DITMeasurement` / DIT | yes | Vcpd/Vsb curves, Dit, Minimum Dit, optional Midgap Dit, flatband, Qtot, Cox/EOT and Qsc | Standard COCOS behavior has paired regression evidence; COCOS-II and some geometry/material paths remain inferred |
-| `QssUpcdMeasurement` / QSS-uPCD | yes | stored lifetime, Smax, compatibility Implied Voc, optional physical Si/Ge estimates and Analyzer SRV | paired output establishes the current RoundWafer and rectangular-raster paths; HighDensity coordinates and Analyzer-only material/SRV paths are not vendor-result validation |
-| `DualQssMeasurement` / Dual QSS | yes | injection sweep, stored lifetime/transients and paired `teff.d (1 Sun)` scalar | the raw sweep path is extensively paired; the scalar is established only for observed exact-1000/below-target endpoint cases; teff.SS, teff.SS Max, Implied Voc and J0 remain unsupported |
-| `JZeroMeasurement` / Emitter J0 | yes | two lifetime/Smax/Voc channels and Basore J0 | paired output establishes the two-iteration `MapPattern + PseudoSquareCell` path; other supported geometry displays can remain inferred |
-| `ISCMeasurement` / ISC | yes | Vcpd Dark, Vcpd Light and Vsb reconstructed from repeated readings | paired output establishes the current complete `MapPattern + SquareCell` path; partial RoundWafer schedule is viewable but inferred |
-| `VcpdMeasurement` / VCPD | yes, shared with ISC | direct Vcpd Dark map from the `Readings` schema | paired output establishes the current one-reading/site RoundWafer path only |
-| `LBICMeasurement` / LBIC | yes | Current, Reflectivity and IQE with beam/wavelength switching; active raw channels remain inspectable | paired evidence covers current-enabled single/multi-beam and reflectance-only paths; calculated diffusion length is unsupported |
-| `CETMeasurement` / CET | yes | EOT, Cd and R² from the corona/light-CPD sweep | paired output establishes the NinePointPattern + SquareCell path; other observed geometries are runtime-supported/inferred where parsable |
-| CV acquisition family | no dedicated `CVMeasurement` analyzer | corona/Kelvin-probe acquisition and feedback state | semantics documented because CET reuses the framework; no standalone scientific analyzer is claimed |
-| any other `xsi:type` | Generic XML Inspector | XML structure and stored values only | no family-specific scientific calculation or support claim |
+| [DIT / COCOS](DIT) | `DITMeasurement` | corrected Kelvin-probe/corona data plus analyzer-derived semiconductor/Dit results | implemented; validation is path/profile dependent; COCOS-II inferred |
+| [QSS-µPCD](QSS-uPCD) | `QssUpcdMeasurement` | stored/controller lifetime plus derived Smax/Voc and optional Analyzer SRV | implemented; map profiles have paired validation |
+| [Dual QSS](Dual-QSS) | `DualQssMeasurement` | stored injection/transient data plus narrow profile-scoped result reconstruction | implemented; raw path validated; teff.d (1 Sun) has a narrow paired profile; teff.SS/Voc/J0 unsupported |
+| [Emitter J0](Emitter-J0) | `JZeroMeasurement` | two lifetime states plus derived Smax/Voc/J0 | implemented; paired two-intensity map path validated |
+| [ISC](ISC-and-VCPD) | `ISCMeasurement` | corrected/derived repeated Kelvin-probe readings | implemented; paired map profile validated |
+| [VCPD](ISC-and-VCPD) | `VcpdMeasurement` | stored/averaged Kelvin-probe readings | implemented; separate paired map profile validated |
+| [CET / EOT](CV-and-CET) | `CETMeasurement` | corona/CPD sweep plus fitted capacitance/EOT | implemented; `CET-9PT-SQUARE-001` validates the current fixed-point path |
+| [LBIC](LBIC) | `LBICMeasurement` | measured photocurrent/reflection channels plus derived Reflectivity/IQE | implemented; three current reference-profile families; calculated DL unsupported |
 
-## Documented or planned families
+The **Generic XML Inspector** handles unregistered XML types as a structural/raw-data fallback. It is not listed above because it performs no family-specific scientific reconstruction.
 
-The following rows describe measurement science or future work, not current dedicated analyzers.
+## Known/documented families without a dedicated analyzer
 
-| Family | Scientific purpose | Expected provenance/model | Current project status |
-|---|---|---|---|
-| SPV / Diffusion Length | minority-carrier diffusion length and derived lifetime | wavelength-dependent SPV plus optical corrections | scientific calculation documented; paired validation pending |
-| Fe / LID | activation-induced defect concentration indicators | derived from before/after states | scientific calculation documented; paired validation pending |
-| Surface Passivation | passivation-related response | corrected stored channels and ratios | scientific semantics documented; paired validation pending |
-| Junction Lifetime | junction-associated lifetime and shunt-resistance proxy | derived from measured channels | scientific calculation documented; paired validation pending |
-| Voc | pseudo-I–V, Voc, Vmp and fill factor | derived from transient voltage/current proxy | scientific calculation documented; paired validation pending |
-| Voc Mapping | spatial Voc indicator | corrected dark/light Vcpd difference | scientific calculation documented; paired validation pending |
-| Frequency Scan | first-order response lifetime and fitted amplitudes | fitted from frequency response | scientific calculation documented; paired validation pending |
-| Leakage | VSASS±, leakage indicator and derivative I–V | transient interpolation and dielectric derivative transform | scientific calculation documented; paired validation pending |
-| Sheet Resistance | sheet resistance and associated instrument values | controller/device result passthrough | provenance boundary documented |
-| Eddy | resistivity and eddy-related instrument values | controller/device result passthrough | provenance boundary documented |
-| Height | displacement / height change | calibrated voltage-to-distance transform | scientific semantics documented; no dedicated analyzer |
+These families may be described in manuals/reference research or may appear in XML collections, but the current application does not provide a dedicated scientific analyzer for them:
 
-The Generic Inspector may display these files, but that fallback is not equivalent to implementing or validating the measurement family.
+- CV acquisition/process family;
+- SPV / Diffusion Length;
+- Frequency Scan;
+- Voc / Voc Mapping / pseudo-I–V;
+- Leakage;
+- Fe / LID / ALID;
+- Surface Passivation;
+- Junction Lifetime;
+- Sheet Resistance;
+- Eddy / resistivity;
+- Height / displacement;
+- other PV-2000 measurement types not in the dedicated table.
+
+A new dedicated result path requires real paired evidence rather than similarity to an existing family.
 
 ## Shared scientific groups
 
 ### Kelvin probe and corona charge
 
-- VCPD
-- ISC
-- DIT
-- CV
-- CET
-- Leakage
-
-These families share electrostatic potential and charge concepts, while their acquisition sequence and derived results differ.
+DIT, ISC, VCPD and CET share contact-potential/charge concepts. CV is scientifically related but currently has no dedicated analyzer.
 
 ### Lifetime and recombination
 
-- QSS-uPCD
-- Dual QSS
-- Emitter J0
-- Fe / LID
-- Junction Lifetime
-- SPV / Diffusion Length
-
-These families share effective lifetime, injection and recombination physics. Lifetime provenance and compatibility constants remain explicit on each family page.
+QSS-µPCD, Dual QSS and Emitter J0 share lifetime/injection concepts but use different data provenance and compatibility paths. They should not be treated as interchangeable representations of the same stored lifetime.
 
 ### Optical and electrical mapping
 
-- LBIC
-- Voc Mapping
-- Sheet Resistance
-- Eddy
-- Height
+LBIC emphasizes spatial optical/electrical channels. Other spatial families such as Voc Mapping, sheet resistance, eddy and height remain outside the current dedicated-analyzer set.
 
-These families emphasize spatial data and instrument channels, with different levels of viewer-side scientific derivation.
+## Result ownership vocabulary
 
-## Result ownership
+**Raw/stored measurement** — directly represented in XML.
 
-### Analyzer-derived
+**Controller/device result** — evaluated before the XML reaches the viewer.
 
-The XML provides raw or intermediate quantities and the analyzer evaluates a documented model.
+**Corrected measurement** — stored quantity after an explicit offset/calibration/sign convention.
 
-Examples include DIT, QSS Smax, implied Voc and CET EOT.
+**Derived physical quantity** — analyzer calculation from a stated scientific model.
 
-### Controller/device-derived
+**Compatibility result** — profile-specific calculation established against a PV-2000 output family.
 
-The instrument or controller has already evaluated the quantity before the viewer receives it.
-
-General uPCD lifetime evaluation modes and several sheet-resistance/eddy quantities fall into this category.
-
-### Corrected stored result
-
-The analyzer applies offsets, correction factors or sign conventions to stored data.
-
-ISC is a representative case.
-
-### Acquisition container
-
-The XML primarily stores the history of a measurement process. A derived family can reuse that acquisition structure.
-
-CV and CET illustrate this relationship.
+**Analyzer-only optional result** — additional user analysis without claiming membership in the vendor result set.
