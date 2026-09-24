@@ -1,18 +1,26 @@
 # Measurement Families
 
-This index summarizes the scientific role and result provenance of the known measurement families.
+This index separates dedicated runtime analyzers from scientifically documented or planned families. XML type is detected from `Measurement/@xsi:type`; filenames are never used for dispatch.
 
-| Family | Main scientific quantity | Result provenance | Current project status |
+| XML type / family | Dedicated analyzer | Main results | Evidence boundary |
 |---|---|---|---|
-| DIT | surface band bending, interface-state density, flat-band and interface charge | analyzer-derived from Kelvin-probe/corona data | implemented; profile-dependent validation |
-| QSS-uPCD | effective lifetime, Smax, implied Voc | lifetime stored/controller-derived; Smax and Voc derived | implemented; current map profiles validated |
-| Dual QSS | injection-dependent lifetime and J0-related quantities | stored lifetime/transients; proposed derived steady-state/J0 paths | raw path validated; vendor result-table post-processing unresolved |
-| Emitter J0 | emitter saturation current density | two lifetime states plus derived J0/Smax/Voc | implemented; current two-intensity map profile validated |
-| ISC | dark/light Vcpd and surface band bending | corrected and derived from repeated Kelvin-probe readings | implemented; current profile validated |
-| VCPD | contact potential difference | averaged stored Kelvin-probe readings | implemented; current profile validated |
-| LBIC | photocurrent, reflectivity, EQE/IQE; diffusion length in some vendor results | mixed raw channels and derived quantities | current/reflectivity/IQE paths validated by profile; calculated diffusion length unsupported |
-| CV | corona/Kelvin-probe acquisition history and feedback | acquisition/process state | measurement semantics documented |
-| CET | capacitance, EOT and fit quality | derived from corona charge and light-CPD sweep | scientific calculation documented; paired validation pending |
+| `DITMeasurement` / DIT | yes | Vcpd/Vsb curves, Dit, Minimum Dit, optional Midgap Dit, flatband, Qtot, Cox/EOT and Qsc | Standard COCOS behavior is profile-regressed; COCOS-II and some geometry/material paths remain inferred |
+| `QssUpcdMeasurement` / QSS-uPCD | yes | stored lifetime, Smax, compatibility Implied Voc, optional physical Si/Ge estimates and Analyzer SRV | `QSS-MAP-001` and `QSS-MAP-002` establish current map paths; HighDensity coordinates and Analyzer-only material/SRV paths are not vendor-result validation |
+| `DualQssMeasurement` / Dual QSS | yes | injection sweep, stored lifetime/transients and paired `teff.d (1 Sun)` scalar | `QSS-INJ-001` validates the raw path; `QSS-INJ-RESULT-001` validates only exact-1000/below-target endpoint cases; teff.SS, teff.SS Max, Implied Voc and J0 remain unsupported |
+| `JZeroMeasurement` / Emitter J0 | yes | two lifetime/Smax/Voc channels and Basore J0 | `JZERO-MAP-001` validates the two-iteration `MapPattern + PseudoSquareCell` path; other supported geometry displays can remain inferred |
+| `ISCMeasurement` / ISC | yes | Vcpd Dark, Vcpd Light and Vsb reconstructed from repeated readings | `ISC-MAP-001` validates the current complete `MapPattern + SquareCell` path; partial RoundWafer schedule is viewable but inferred |
+| `VcpdMeasurement` / VCPD | yes, shared with ISC | direct Vcpd Dark map from the `Readings` schema | `VCPD-MAP-001` validates the current one-reading/site RoundWafer path only |
+| `LBICMeasurement` / LBIC | yes | Current, Reflectivity and IQE with beam/wavelength switching; active raw channels remain inspectable | three profile families validate current-enabled single/multi-beam and reflectance-only paths; calculated diffusion length is unsupported |
+| `CETMeasurement` / CET | yes | EOT, Cd and R² from the corona/light-CPD sweep | `CET-9PT-SQUARE-001` validates NinePointPattern + SquareCell; other observed geometries are runtime-supported/inferred where parsable |
+| CV acquisition family | no dedicated `CVMeasurement` analyzer | corona/Kelvin-probe acquisition and feedback state | semantics documented because CET reuses the framework; no standalone scientific analyzer is claimed |
+| any other `xsi:type` | Generic XML Inspector | XML structure and stored values only | no family-specific scientific calculation or support claim |
+
+## Documented or planned families
+
+The following rows describe measurement science or future work, not current dedicated analyzers.
+
+| Family | Scientific purpose | Expected provenance/model | Current project status |
+|---|---|---|---|
 | SPV / Diffusion Length | minority-carrier diffusion length and derived lifetime | wavelength-dependent SPV plus optical corrections | scientific calculation documented; paired validation pending |
 | Fe / LID | activation-induced defect concentration indicators | derived from before/after states | scientific calculation documented; paired validation pending |
 | Surface Passivation | passivation-related response | corrected stored channels and ratios | scientific semantics documented; paired validation pending |
@@ -23,7 +31,9 @@ This index summarizes the scientific role and result provenance of the known mea
 | Leakage | VSASS±, leakage indicator and derivative I–V | transient interpolation and dielectric derivative transform | scientific calculation documented; paired validation pending |
 | Sheet Resistance | sheet resistance and associated instrument values | controller/device result passthrough | provenance boundary documented |
 | Eddy | resistivity and eddy-related instrument values | controller/device result passthrough | provenance boundary documented |
-| Height | displacement / height change | calibrated voltage-to-distance transform | scientific semantics documented |
+| Height | displacement / height change | calibrated voltage-to-distance transform | scientific semantics documented; no dedicated analyzer |
+
+The Generic Inspector may display these files, but that fallback is not equivalent to implementing or validating the measurement family.
 
 ## Shared scientific groups
 
